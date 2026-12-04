@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zenin, Amplified</title>
+  <meta name="description" content="Zenin premium speakers. Deep bass, crisp highs and up to 42 hours of playback." />
+  <meta name="theme-color" content="#020206" />
+  <link rel="icon" href="/assets/logomark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inclusive+Sans&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=Manrope:wght@600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="/assets/hero/speaker.png" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__brand">
+      <img src="/assets/logomark.svg" alt="" width="40" height="43" />
+      <span class="logo-text">Zenin</span>
+    </div>
+    <div class="preloader__count"><span data-count>0</span></div>
+    <div class="preloader__bar"><i></i></div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+  <header class="nav" data-nav>
+    <nav class="nav__inner" aria-label="Main">
+      <ul class="nav__links">
+        <li><a href="#advantages" class="roll"><span data-text="Business">Business</span></a></li>
+        <li><a href="#testimonials" class="roll"><span data-text="About us">About us</span></a></li>
+        <li><a href="#partners" class="roll"><span data-text="Company">Company</span></a></li>
+      </ul>
+      <a href="#top" class="nav__logo" aria-label="Zenin home">
+        <img src="/assets/logomark.svg" alt="" width="40" height="43" />
+        <span class="logo-text">Zenin</span>
+      </a>
+      <ul class="nav__links nav__links--right">
+        <li><a href="#showcase" class="roll"><span data-text="Shop">Shop</span></a></li>
+        <li><a href="#partners" class="roll"><span data-text="Products">Products</span></a></li>
+        <li><a href="#footer" class="roll"><span data-text="Contact">Contact</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page" id="top">
+    <main class="main">
+      <!-- 1. HERO -->
+      <section class="hero" data-hero>
+        <div class="hero__glow" aria-hidden="true"></div>
+        <img class="hero__waves" src="/assets/hero/waves.png" alt="" aria-hidden="true" />
+        <h1 class="hero__title amp" data-hero-title>Amplified</h1>
+        <div class="hero__speaker-wrap" data-hero-speaker>
+          <img class="hero__speaker" src="/assets/hero/speaker.png" alt="Zenin speaker with a glowing light ring" />
+        </div>
+        <div class="hero__fade" aria-hidden="true"></div>
+        <div class="hero__shade" aria-hidden="true" data-hero-shade></div>
+
+        <button class="hotspot hero__hotspot" data-hotspot data-cursor="Lihat" aria-label="See price">
+          <img src="/assets/hero/hotspot.svg" alt="" />
+          <span class="hotspot__pulse"></span>
+        </button>
+
+        <div class="hero__reviews" data-hero-reviews>
+          <div class="avatars">
+            <span class="avatar" style="--bg:#ffbc99"><img src="/assets/hero/avatar-1.png" alt="" /></span>
+            <span class="avatar" style="--bg:#ffd88d"><img src="/assets/hero/avatar-2.png" alt="" /></span>
+            <span class="avatar" style="--bg:#b5e4ca"><img src="/assets/hero/avatar-3.png" alt="" /></span>
+          </div>
+          <div class="rating">
+            <div class="stars" aria-label="5 out of 5 stars">
+              <img src="/assets/hero/star.svg" alt="" /><img src="/assets/hero/star.svg" alt="" /><img src="/assets/hero/star.svg" alt="" /><img src="/assets/hero/star.svg" alt="" /><img src="/assets/hero/star.svg" alt="" />
+            </div>
+            <p>18,921 (reviews)</p>
+          </div>
+        </div>
+
+        <a href="#showcase" class="price-card" data-tilt data-hero-card data-cursor="Shop">
+          <span class="price-card__box"><span class="shine"></span></span>
+          <span class="price-card__thumb"><img src="/assets/hero/speaker.png" alt="" /></span>
+          <span class="price-card__text">
+            <strong>$430</strong>
+            <span>Accompany you in your free time with a loud voice</span>
+          </span>
+          <span class="round-btn price-card__btn"><img src="/assets/icons/arrow-up.svg" alt="" /></span>
+        </a>
+      </section>
+
+      <!-- 2. ADVANTAGES -->
+      <section class="adv" id="advantages" data-adv>
+        <img class="dots dots--adv" src="/assets/adv/dots.svg" alt="" aria-hidden="true" />
+        <div class="adv__head">
+          <h2 class="h2 grad" data-lines>Advantages You Won't Find Elsewhere.</h2>
+          <p class="adv__lead" data-fade>We design and curate premium glassware that balances timeless aesthetics, durability, and everyday comfort. your speaker delivers pure energy with every beat</p>
+        </div>
+
+        <div class="swiper adv__slider" data-adv-slider>
+          <div class="swiper-wrapper">
+            <!-- green card -->
+            <article class="swiper-slide adv-card adv-card--green">
+              <div class="adv-card__inner" data-card-reveal>
+                <span class="adv-card__bg"></span>
+                <span class="adv-card__glow"></span>
+                <img class="adv-card__img" data-adv-rotate src="/assets/adv/speaker-green.png" alt="Zenin speaker with green light ring" />
+                <span class="round-btn round-btn--lg adv-card__btn"><img src="/assets/icons/arrow-up.svg" alt="" /></span>
+                <div class="glass adv-card__panel">
+                  <p>non-stop playback time tested across multiple real-world conditions, keeping your rhythm alive day and night.</p>
+                  <strong><span data-counter="38">38</span> hrs</strong>
+                </div>
+                <img class="adv-card__hotspot draw" src="/assets/adv/hotspot.svg" alt="" />
+              </div>
+            </article>
+            <!-- violet card -->
+            <article class="swiper-slide adv-card adv-card--violet">
+              <div class="adv-card__inner" data-card-reveal>
+                <span class="adv-card__bg"></span>
+                <span class="adv-card__glow"></span>
+                <span class="round-btn round-btn--lg adv-card__btn"><img src="/assets/icons/arrow-up.svg" alt="" /></span>
+                <div class="glass adv-card__panel">
+                  <p>Data points collected to fine-tune Spiky's adaptive sound engine — ensuring balance in every environment.</p>
+                  <strong><span data-counter="1.8" data-decimals="1">1.8</span>m</strong>
+                </div>
+                <img class="adv-card__img" data-adv-rotate src="/assets/adv/speaker-violet.png" alt="Zenin speaker with violet light ring" />
+                <span class="adv-card__hs2 draw-rev">
+                  <img class="hs-line" src="/assets/adv/line.svg" alt="" />
+                  <img class="hs-ring" src="/assets/adv/ring.svg" alt="" />
+                  <img class="hs-dot" src="/assets/adv/dot.svg" alt="" />
+                </span>
+              </div>
+            </article>
+            <!-- repeat for loop -->
+            <article class="swiper-slide adv-card adv-card--green" aria-hidden="true">
+              <div class="adv-card__inner">
+                <span class="adv-card__bg"></span>
+                <span class="adv-card__glow"></span>
+                <img class="adv-card__img" data-adv-rotate src="/assets/adv/speaker-green.png" alt="" />
+                <span class="round-btn round-btn--lg adv-card__btn"><img src="/assets/icons/arrow-up.svg" alt="" /></span>
+                <div class="glass adv-card__panel">
+                  <p>non-stop playback time tested across multiple real-world conditions, keeping your rhythm alive day and night.</p>
+                  <strong>38 hrs</strong>
+                </div>
+                <img class="adv-card__hotspot" src="/assets/adv/hotspot.svg" alt="" />
+              </div>
+            </article>
+            <article class="swiper-slide adv-card adv-card--violet" aria-hidden="true">
+              <div class="adv-card__inner">
+                <span class="adv-card__bg"></span>
+                <span class="adv-card__glow"></span>
+                <span class="round-btn round-btn--lg adv-card__btn"><img src="/assets/icons/arrow-up.svg" alt="" /></span>
+                <div class="glass adv-card__panel">
+                  <p>Data points collected to fine-tune Spiky's adaptive sound engine — ensuring balance in every environment.</p>
+                  <strong>1.8m</strong>
+                </div>
+                <img class="adv-card__img" data-adv-rotate src="/assets/adv/speaker-violet.png" alt="" />
+                <span class="adv-card__hs2">
+                  <img class="hs-line" src="/assets/adv/line.svg" alt="" />
+                  <img class="hs-ring" src="/assets/adv/ring.svg" alt="" />
+                  <img class="hs-dot" src="/assets/adv/dot.svg" alt="" />
+                </span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="adv__foot">
+          <div class="adv__nav">
+            <button class="round-btn round-btn--lg round-btn--light" data-adv-prev aria-label="Previous card"><img class="flip-x" src="/assets/icons/arrow-right-dark.svg" alt="" /></button>
+            <button class="round-btn round-btn--lg" data-adv-next aria-label="Next card"><img class="rot-45" src="/assets/icons/arrow-up-alt.svg" alt="" /></button>
+          </div>
+          <p class="adv__note" data-fade>We design premium glassware that combines timeless aesthetics, durable craftsmanship, and a refined feel for everyday enjoyment.</p>
+        </div>
+      </section>
+
+      <!-- 3. TESTIMONIALS -->
+      <section class="testi" id="testimonials" data-testi>
+        <div class="tiles" data-tiles aria-hidden="true">
+          <div class="tiles__row tiles__row--top"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="tiles__row tiles__row--bottom"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <h2 class="h2 grad testi__title" data-words>Buyers On Our Products</h2>
+
+        <div class="testi__row">
+          <span class="testi__stub" aria-hidden="true"></span>
+          <div class="swiper testi__slider" data-testi-slider data-cursor="Drag">
+            <div class="swiper-wrapper" data-testi-cards></div>
+          </div>
+          <span class="testi__stub" aria-hidden="true"></span>
+        </div>
+
+        <div class="testi__nav">
+          <button class="sq-btn" data-testi-prev aria-label="Previous testimonial"><img src="/assets/icons/chev-left.svg" alt="" class="rot-180" /></button>
+          <button class="sq-btn" data-testi-next aria-label="Next testimonial"><img src="/assets/icons/chev-right.svg" alt="" /></button>
+        </div>
+      </section>
+
+      <!-- 4. GREEN SHOWCASE -->
+      <section class="show" id="showcase" data-show>
+        <div class="show__stage" data-show-stage>
+          <img class="dots" src="/assets/dots.svg" alt="" aria-hidden="true" />
+          <div class="show__panel" data-show-panel></div>
+          <p class="show__title amp" data-show-title aria-hidden="true">Amplified</p>
+          <img class="show__speakers" data-show-speakers src="/assets/green/speakers.png" alt="Two Zenin speakers with green light rings" />
+          <img class="show__hotspot draw" data-show-hotspot src="/assets/green/hotspot.svg" alt="" />
+
+          <div class="spec-card spec-card--green show__freq" data-show-freq>
+            <span class="spec-card__frame"></span>
+            <div class="spec-card__body">
+              <p class="spec-card__title">Frequency Response</p>
+              <div>
+                <svg class="wave" viewBox="0 0 360 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 15 5, 30 5, 45 20 S 75 35, 90 20 S 120 2, 135 20 S 165 38, 180 20 S 210 8, 225 20 S 255 32, 270 20 S 300 12, 315 20 S 345 26, 360 20" /></svg>
+                <p class="spec-card__range"><span data-counter="60" data-from="0">60</span>Hz – <span data-counter="20" data-from="0">20</span>kHz</p>
+                <p class="spec-card__desc">Balanced acoustics deliver deep bass and crisp highs for every genre.</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="#partners" class="mini-card show__battery" data-show-battery data-tilt data-cursor="Lihat">
+            <span class="mini-card__box"><span class="shine"></span></span>
+            <span class="mini-card__thumb"><img src="/assets/green/thumb.png" alt="" /></span>
+            <span class="mini-card__text">
+              <strong><span data-counter="42">42</span> <small>Hrs</small></strong>
+              <span>Up to 42 hours of playback on a single charge.</span>
+              <span class="battery"><i data-battery></i></span>
+            </span>
+            <span class="round-btn mini-card__btn"><img src="/assets/icons/arrow-up.svg" alt="" /></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 5. PARTNERS / FEATURES -->
+      <section class="partners" id="partners" data-partners>
+        <div class="partners__stage">
+          <img class="dots" src="/assets/dots.svg" alt="" aria-hidden="true" />
+          <div class="partners__tower" data-tower>
+            <img src="/assets/partners/tower.png" alt="Tall Zenin speaker with a cyan light strip" />
+            <span class="partners__strip" data-strip></span>
+          </div>
+          <div class="partners__copy">
+            <h2 class="h2 grad" data-lines>Words from our<br />partners</h2>
+            <div class="features">
+              <p class="features__label">our features</p>
+              <ol class="features__list" data-features>
+                <li><button data-step="0" class="is-active">audio performance</button></li>
+                <li><button data-step="1">battery life</button></li>
+                <li><button data-step="2">durability</button></li>
+                <li><button data-step="3">connectivity</button></li>
+              </ol>
+            </div>
+          </div>
+          <img class="partners__hotspot draw" src="/assets/partners/hotspot.svg" alt="" data-cursor="Lihat" />
+          <div class="spec-card spec-card--cyan partners__card" data-feature-card>
+            <span class="spec-card__frame"></span>
+            <div class="spec-card__body" data-feature-body>
+              <p class="spec-card__title spec-card__title--sm" data-f-title>Sound Performance</p>
+              <div>
+                <p class="spec-card__range" data-f-value>60Hz – 20kHz</p>
+                <p class="spec-card__desc spec-card__desc--lg" data-f-desc>Powerful lows and sharp details for an engaging sound experience.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6. FOOTER -->
+    <footer class="footer" id="footer" data-footer>
+      <div class="footer__inner" data-footer-inner>
+        <img class="dots" src="/assets/dots.svg" alt="" aria-hidden="true" />
+        <div class="footer__cols">
+          <div class="footer__col" data-col>
+            <h3>Shop</h3>
+            <ul>
+              <li><a href="#" class="roll"><span data-text="Price List">Price List</span></a></li>
+              <li><a href="#" class="roll"><span data-text="Accesories">Accesories</span></a></li>
+              <li><a href="#" class="roll"><span data-text="Brochure">Brochure</span></a></li>
+              <li><a href="#" class="roll"><span data-text="Promo">Promo</span></a></li>
+              <li><a href="#" class="roll"><span data-text="Spare part">Spare part</span></a></li>
+            </ul>
+          </div>
+          <div class="footer__col" data-col>
+            <h3>Support</h3>
+            <ul>
+              <li><a href="#" class="roll"><span data-text="Charging Station">Charging Station</span></a></li>
+              <li><a href="#" class="roll"><span data-text="Support">Support</span></a></li>
+              <li><a href="#" class="roll"><span data-text="Service">Service</span></a></li>
+              <li><a href="#" class="roll"><span data-text="How to Buy">How to Buy</span></a></li>
+            </ul>
+          </div>
+          <div class="footer__col" data-col>
+            <h3>Contact Us</h3>
+            <ul>
+              <li><a href="#" class="roll"><span data-text="Community">Community</span></a></li>
+              <li><a href="#" class="roll"><span data-text="Call Center">Call Center</span></a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="news" data-col>
+          <p class="news__title">Subscribe to<br />get <span>Our Newsletter</span></p>
+          <form class="news__form" data-news novalidate>
+            <label class="sr-only" for="email">Email</label>
+            <input id="email" type="email" name="email" placeholder="Enter your email" autocomplete="email" required />
+            <button type="submit" class="news__btn"><span class="news__btn-label">Subscribe</span><svg class="news__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></button>
+            <p class="news__msg" data-news-msg role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="footer__rule"></div>
+        <div class="footer__legal">
+          <span>© 2026 Zenin</span><i></i>
+          <a href="#" class="roll"><span data-text="Term &amp; Conditions">Term &amp; Conditions</span></a><i></i>
+          <a href="#" class="roll"><span data-text="Privacy Policy">Privacy Policy</span></a>
+        </div>
+        <div class="socials">
+          <a href="#" aria-label="YouTube"><img src="/assets/footer/youtube.svg" alt="" /></a>
+          <a href="#" aria-label="TikTok"><img src="/assets/footer/tiktok.svg" alt="" /></a>
+          <a href="#" aria-label="Instagram"><img src="/assets/footer/instagram.svg" alt="" /></a>
+        </div>
+
+        <div class="footer__glow" data-footer-glow aria-hidden="true"></div>
+        <p class="footer__word amp" data-footer-word aria-hidden="true">Amplified</p>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
