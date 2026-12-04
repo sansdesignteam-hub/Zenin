@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="191.557" height="84" viewBox="0 0 191.557 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Product Image Container">
+<foreignObject x="-50" y="-50" width="184" height="184"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(25px);clip-path:url(#bgblur_0_0_25_clip_path);height:100%;width:100%"></div></foreignObject><circle id="Ellipse 4146" data-figma-bg-blur-radius="50" cx="42" cy="42" r="41.5" fill="white" fill-opacity="0.2" stroke="white"/>
+<circle id="Ellipse 4145" cx="42" cy="42" r="8" fill="white"/>
+<path id="Line 78" d="M41.6484 41.9219L43.6143 41.9241M191.057 42.0891L189.091 42.0869M47.5461 41.9285L51.4779 41.9329M55.4097 41.9373L59.3415 41.9417M63.2733 41.9461L67.2051 41.9505M71.1369 41.9549L75.0687 41.9593M79.0005 41.9637L82.9323 41.9681M86.864 41.9725L90.7958 41.9769M94.7276 41.9813L98.6594 41.9857M102.591 41.9901L106.523 41.9945M110.455 41.9989L114.387 42.0033M118.318 42.0077L122.25 42.0121M126.182 42.0165L130.114 42.0209M134.046 42.0253L137.977 42.0297M141.909 42.0341L145.841 42.0385M149.773 42.0429L153.704 42.0473M157.636 42.0517L161.568 42.0561M165.5 42.0605L169.432 42.0649M173.363 42.0693L177.295 42.0737M181.227 42.0781L185.159 42.0825" stroke-linecap="round" stroke="white"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_25_clip_path" transform="translate(50 50)"><circle cx="42" cy="42" r="41.5"/>
+</clipPath></defs>
+</svg>
