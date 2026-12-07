@@ -2,7 +2,7 @@ const PEOPLE = [
   {
     quote: '"transformed our online store completely. Sales increased 300% in just three months with their intelligent recommendation system."',
     name: 'Jaydon Siphron', role: 'CTO, Sound Horeg',
-    avatar: '/assets/testi/avatar-1.png', logo: '/assets/testi/logo-boltshift.svg', logoW: 13.7, alt: 'Boltshift',
+    avatar: '/assets/fix/avatar-1.webp', logo: '/assets/testi/logo-boltshift.svg', logoW: 13.7, alt: 'Boltshift',
   },
   {
     quote: '"The seamless integration with our existing systems and exceptional customer support made the transition effortless. Best decision we made."',
@@ -12,7 +12,7 @@ const PEOPLE = [
   {
     quote: '"Managing inventory across multiple channels used to be a nightmare. Now everything is automated and synchronized perfectly."',
     name: 'Brandon Vetrov', role: 'CEO & Co-Founder, Horeg',
-    avatar: '/assets/testi/avatar-3.png', logo: '/assets/testi/logo-spherule.svg', logoW: 13.5, alt: 'Spherule',
+    avatar: '/assets/fix/avatar-3.webp', logo: '/assets/testi/logo-spherule.svg', logoW: 13.5, alt: 'Spherule',
   },
 ];
 
