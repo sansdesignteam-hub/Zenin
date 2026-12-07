@@ -321,6 +321,10 @@ a:hover .round-btn img, .adv-card:hover .adv-card__btn img { transform: rotate(4
 .features__list button:hover::before { transform: scaleX(1); }
 .features__list button.is-active { opacity: 1; }
 .partners__hotspot { position: absolute; left: 74rem; top: 51.2rem; width: 36.14rem; height: 19.16rem; }
+.partners__objs { position: absolute; inset: 0; pointer-events: none; }
+.partners__obj { position: absolute; left: 36rem; top: 14rem; width: 80rem; height: 80rem; object-fit: contain; opacity: 0; visibility: hidden; will-change: transform, opacity, filter; }
+.partners__obj--battery { left: 40rem; top: 10rem; width: 84rem; height: 84rem; }
+.partners__obj--connect { left: 34rem; top: 18rem; width: 84rem; height: 84rem; }
 .partners__card { left: 93.6rem; top: 50.6rem; width: 42.4rem; height: 34.2rem; z-index: 2; }
 .partners__card .spec-card__frame { inset: .9rem .5rem; }
 
@@ -467,6 +471,7 @@ a:hover .round-btn img, .adv-card:hover .adv-card__btn img { transform: rotate(4
   .features__list button { font-size: 2rem; line-height: 2.6rem; }
   .features__list button::before { display: none; }
   .partners__hotspot { display: none; }
+  .partners__obj, .partners__obj--battery, .partners__obj--connect { left: 2rem; top: 22rem; width: 46rem; height: 46rem; }
   .partners__card { left: 1.6rem; right: 1.6rem; top: auto; bottom: 4rem; width: auto; height: 29rem; }
   .partners__card .spec-card__frame { inset: .5rem; }
   .spec-card__title--sm { font-size: 3.8rem; line-height: 4rem; }

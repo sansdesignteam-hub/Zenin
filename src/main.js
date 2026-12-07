@@ -445,8 +445,18 @@ function partnersSection(mm) {
   let current = 0;
   let st = null;
 
+  // the product behind the list changes with the feature: the old one zooms past and blurs out, the new one settles in
+  const layers = [$('[data-tower]', sec), ...$$('[data-obj]', sec)];
+  function swapObject(from, to) {
+    gsap.to(layers[from], { autoAlpha: 0, scale: 1.12, filter: 'blur(14px)', duration: 0.7, ease: 'power2.in', overwrite: 'auto' });
+    gsap.fromTo(layers[to],
+      { autoAlpha: 0, scale: 0.86, filter: 'blur(14px)' },
+      { autoAlpha: 1, scale: 1, filter: 'blur(0px)', duration: 1.1, delay: 0.15, ease: 'power3.out', overwrite: 'auto' });
+  }
+
   function setFeature(i) {
     if (i === current) return;
+    swapObject(current, i);
     current = i;
     items.forEach((b, j) => b.classList.toggle('is-active', j === i));
     gsap.timeline({ overwrite: true })
