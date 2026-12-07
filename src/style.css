@@ -322,9 +322,9 @@ a:hover .round-btn img, .adv-card:hover .adv-card__btn img { transform: rotate(4
 .features__list button.is-active { opacity: 1; }
 .partners__hotspot { position: absolute; left: 74rem; top: 51.2rem; width: 36.14rem; height: 19.16rem; }
 .partners__objs { position: absolute; inset: 0; pointer-events: none; }
-.partners__obj { position: absolute; left: 36rem; top: 14rem; width: 80rem; height: 80rem; object-fit: contain; opacity: 0; visibility: hidden; will-change: transform, opacity, filter; }
-.partners__obj--battery { left: 40rem; top: 10rem; width: 84rem; height: 84rem; }
-.partners__obj--connect { left: 34rem; top: 18rem; width: 84rem; height: 84rem; }
+.partners__obj { position: absolute; left: 28rem; top: 2rem; width: 92rem; height: 92rem; object-fit: contain; opacity: 0; visibility: hidden; will-change: transform, opacity, filter; }
+.partners__obj--battery { left: 30rem; }
+.partners__obj--connect { left: 26rem; top: 4rem; }
 .partners__card { left: 93.6rem; top: 50.6rem; width: 42.4rem; height: 34.2rem; z-index: 2; }
 .partners__card .spec-card__frame { inset: .9rem .5rem; }
 
