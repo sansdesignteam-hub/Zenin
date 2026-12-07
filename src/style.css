@@ -539,4 +539,35 @@ a:hover .round-btn img, .adv-card:hover .adv-card__btn img { transform: rotate(4
 @media (max-width: 900px) {
   .hero__hotspot img { -webkit-mask-image: linear-gradient(135deg, #000 35%, transparent 80%); mask-image: linear-gradient(135deg, #000 35%, transparent 80%); }
   .footer__glow { background: radial-gradient(70rem 24rem at var(--gx, 50%) 0, rgba(1,1,1,0) 32.42%, rgba(28,60,61,.25) 39.7%, rgba(55,120,120,.5) 46.99%, rgba(81,179,180,.75) 54.28%, #6ceeef 61.57%, #91f2f3 68.92%, #b6f7f7 76.27%, #fff 90.98%); }
+
+  /* features: a framed product stage, pill tabs, compact card */
+  .partners__stage { height: 88rem; background: radial-gradient(22rem 16rem at 50% 49rem, rgba(110,240,242,.12), rgba(110,240,242,0) 70%); }
+  .partners__copy { top: 7rem; gap: 2.8rem; }
+  .features { gap: 1.4rem; }
+  .features__label { font-size: 1.5rem; line-height: 2rem; letter-spacing: .04em; }
+  .features__progress { display: none; }
+  .features__list { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .features__list button { width: 100%; height: 4.4rem; padding: 0 1.4rem; border-radius: 10rem; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.03); font-size: 1.5rem; line-height: 1; text-align: center; opacity: .7; transition: opacity .4s, border-color .4s, background-color .4s, color .4s; }
+  .features__list button:hover { transform: none; }
+  .features__list button.is-active { opacity: 1; border-color: rgba(110,240,242,.7); background: rgba(110,240,242,.1); color: #fff; box-shadow: 0 0 1.6rem rgba(110,240,242,.18); }
+  .partners__tower { left: 1.5rem; top: 31.2rem; width: 36rem; height: 36rem; }
+  .partners__tower img { object-fit: contain; }
+  .partners__strip { left: 19.1rem; top: 10rem; width: .9rem; height: 18rem; filter: blur(.45rem); }
+  .partners__obj, .partners__obj--connect { left: 3rem; top: 38rem; width: 33rem; height: 23rem; object-position: 50% 50%; }
+  .partners__card { top: 64rem; bottom: auto; height: auto; min-height: 19rem; }
+  .partners__card .spec-card__body { gap: 1.6rem; }
+  .partners__card .spec-card__title--sm { font-size: 3rem; line-height: 3.4rem; }
+  .partners__card .spec-card__range { font-size: 2rem; }
+
+  /* showcase: speakers fit inside the panel, cards sit below the visual */
+  .show__stage { height: 90rem; }
+  .show__title { top: 6rem; }
+  .show__speakers { left: 2rem; top: 15rem; width: 35rem; height: 35rem; }
+  .show__freq { top: 50rem; }
+  .show__freq .spec-card__body { gap: 1.6rem; }
+  .show__freq .spec-card__title { font-size: 3.2rem; line-height: 3.4rem; }
+  .show__freq .spec-card__range { font-size: 2rem; }
+  .show__freq .spec-card__desc { font-size: 1.4rem; line-height: 2rem; }
+  .show__freq .wave { margin: 0; height: 3rem; }
+  .show__battery { bottom: 2.4rem; height: 12rem; }
 }
