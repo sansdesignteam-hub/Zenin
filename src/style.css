@@ -322,9 +322,7 @@ a:hover .round-btn img, .adv-card:hover .adv-card__btn img { transform: rotate(4
 .features__list button.is-active { opacity: 1; }
 .partners__hotspot { position: absolute; left: 74rem; top: 51.2rem; width: 36.14rem; height: 19.16rem; }
 .partners__objs { position: absolute; inset: 0; pointer-events: none; }
-.partners__obj { position: absolute; left: 28rem; top: 2rem; width: 92rem; height: 92rem; object-fit: contain; opacity: 0; visibility: hidden; will-change: transform, opacity, filter; }
-.partners__obj--battery { left: 30rem; }
-.partners__obj--connect { left: 26rem; top: 4rem; }
+.partners__obj { position: absolute; left: 32rem; top: auto; bottom: 9vh; width: 80rem; height: 74vh; object-fit: contain; object-position: 50% 100%; opacity: 0; visibility: hidden; will-change: transform, opacity, filter; }
 .partners__card { left: 93.6rem; top: 50.6rem; width: 42.4rem; height: 34.2rem; z-index: 2; }
 .partners__card .spec-card__frame { inset: .9rem .5rem; }
 
@@ -471,7 +469,7 @@ a:hover .round-btn img, .adv-card:hover .adv-card__btn img { transform: rotate(4
   .features__list button { font-size: 2rem; line-height: 2.6rem; }
   .features__list button::before { display: none; }
   .partners__hotspot { display: none; }
-  .partners__obj, .partners__obj--battery, .partners__obj--connect { left: 2rem; top: 22rem; width: 46rem; height: 46rem; }
+  .partners__obj { left: 2rem; top: 22rem; bottom: auto; width: 46rem; height: 46rem; }
   .partners__card { left: 1.6rem; right: 1.6rem; top: auto; bottom: 4rem; width: auto; height: 29rem; }
   .partners__card .spec-card__frame { inset: .5rem; }
   .spec-card__title--sm { font-size: 3.8rem; line-height: 4rem; }
@@ -514,17 +512,17 @@ a:hover .round-btn img, .adv-card:hover .adv-card__btn img { transform: rotate(4
 .features__progress i { position: absolute; inset: 0; background: var(--cyan); transform-origin: top; transform: scaleY(0); box-shadow: 0 0 .8rem var(--cyan); }
 
 /* ---------- Sans Brothers credit (shared portfolio footer) ---------- */
-.credit { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 44rem; column-gap: 8rem; padding: 0 7.2rem; background: #1a100c; font-size: 1.6rem; line-height: 1.5; }
-.credit::before { content: ''; position: absolute; left: 7.2rem; right: 7.2rem; top: 0; height: 1px; background: rgba(255,255,255,.14); }
+.credit { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 44rem; column-gap: 8rem; padding: 0 7.2rem; background: #020202; font-size: 1.6rem; line-height: 1.5; }
+.credit::before { content: ''; position: absolute; left: 7.2rem; right: 7.2rem; top: 0; height: 1px; background: rgba(255,255,255,.1); }
 .credit__about, .credit__contact { padding: 5.6rem 0 6.4rem; }
 .credit__about { max-width: 52rem; }
 .credit__brand { font-size: 1.6rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
 .credit__by { margin-top: 1.2rem; }
-.credit__sb { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; transition: opacity .3s; }
-.credit__sb:hover { opacity: .7; }
-.credit__note { margin-top: 1.6rem; color: rgba(255,255,255,.5); }
+.credit__sb { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; text-decoration-color: rgba(110,240,242,.6); transition: color .3s; }
+.credit__sb:hover { color: var(--cyan); }
+.credit__note { margin-top: 1.6rem; color: var(--muted); }
 .credit__contact { display: flex; flex-direction: column; gap: 4rem; }
-.credit__label { color: rgba(255,255,255,.5); margin-bottom: .6rem; }
+.credit__label { color: var(--muted); margin-bottom: .6rem; }
 .credit__links { display: flex; flex-wrap: wrap; gap: 1.2rem 2.6rem; margin-top: .6rem; }
 .u-link { position: relative; display: inline-block; }
 .u-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -.1em; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease-out); }
