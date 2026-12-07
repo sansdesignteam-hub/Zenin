@@ -134,6 +134,9 @@ a:hover .round-btn img, .adv-card:hover .adv-card__btn img { transform: rotate(4
 }
 .hero__waves { position: absolute; left: 50%; top: 15.6rem; width: 164.33rem; height: 92.19rem; margin-left: -82.16rem; object-fit: cover; }
 .hero__title { position: absolute; left: 0; right: 0; top: 21.7rem; }
+/* soft light that follows the cursor across the hero */
+.hero__spot { position: absolute; left: 0; top: 0; z-index: 1; width: 80rem; height: 80rem; margin: -40rem 0 0 -40rem; border-radius: 50%; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(160,200,255,.26) 0%, rgba(110,160,230,.12) 30%, rgba(80,120,200,0) 65%); }
 .hero__speaker-wrap { position: absolute; left: 50%; top: 12.2rem; width: 176.18rem; height: 98.83rem; margin-left: -88.09rem; will-change: transform; }
 .hero__speaker { width: 100%; height: 100%; object-fit: cover; }
 .hero__fade { position: absolute; left: 0; right: 0; bottom: 0; height: 40.1rem; background: linear-gradient(0deg, #050505, rgba(5,5,5,0)); pointer-events: none; }
@@ -486,4 +489,37 @@ a:hover .round-btn img, .adv-card:hover .adv-card__btn img { transform: rotate(4
 @media (prefers-reduced-motion: reduce) {
   .hotspot__pulse { animation: none; }
   .roll > span, .shine { transition: none; }
+}
+
+/* ---------- testimonials: side cards slide out from behind the centre card (desktop, scroll-driven) ---------- */
+@media (min-width: 901px) {
+  .testi { --spread: 1; }
+  .testi__slider .swiper-slide-active { z-index: 2; }
+  .testi__slider .swiper-slide-prev { translate: calc((1 - var(--spread)) * (100% + 2rem)) 0; scale: calc(.9 + var(--spread) * .1); opacity: clamp(0, calc(var(--spread) * 1.6 - .3), 1); }
+  .testi__slider .swiper-slide-next { translate: calc((var(--spread) - 1) * (100% + 2rem)) 0; scale: calc(.9 + var(--spread) * .1); opacity: clamp(0, calc(var(--spread) * 1.6 - .3), 1); }
+  .testi__stub:first-child { translate: calc((1 - var(--spread)) * 40rem) 0; opacity: clamp(0, calc(var(--spread) * 2 - 1), 1); }
+  .testi__stub:last-child { translate: calc((var(--spread) - 1) * 40rem) 0; opacity: clamp(0, calc(var(--spread) * 2 - 1), 1); }
+}
+
+/* ---------- features: scroll progress beside the list ---------- */
+.features { position: relative; }
+.features__progress { position: absolute; left: -4rem; top: 4.2rem; bottom: 0; width: 1px; background: rgba(255,255,255,.12); }
+.features__progress i { position: absolute; inset: 0; background: var(--cyan); transform-origin: top; transform: scaleY(0); box-shadow: 0 0 .8rem var(--cyan); }
+
+/* ---------- Sans Brothers credit ---------- */
+.credit { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 6rem; padding: 5.6rem 12rem 6.4rem; background: #0d0b0a; border-top: 1px solid rgba(255,255,255,.06); font-size: 1.6rem; line-height: 1.5; }
+.credit__about { max-width: 56rem; display: flex; flex-direction: column; gap: .8rem; }
+.credit__brand { font-size: 1.4rem; letter-spacing: .14em; text-transform: uppercase; }
+.credit__note { color: rgba(255,255,255,.55); }
+.credit__contact { display: grid; gap: .8rem; align-content: start; }
+.credit__label { color: rgba(255,255,255,.55); }
+.credit__label + .credit__links, .credit__mail + .credit__label { margin-top: 0; }
+.credit__mail { margin-bottom: 2.4rem; justify-self: start; }
+.credit__links { display: flex; flex-wrap: wrap; gap: 1.2rem 3.2rem; }
+.u-link { position: relative; display: inline-block; }
+.u-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -.1em; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease-out); }
+.u-link:hover::after, .u-link:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+@media (max-width: 900px) {
+  .credit { flex-direction: column; gap: 4rem; padding: 4.8rem 1.6rem 5.6rem; font-size: 1.5rem; }
+  .features__progress { display: none; }
 }

@@ -177,6 +177,7 @@ function preload() {
 
 /* ------------------------------------------------ HERO */
 let heroChars = [];
+let heroLive = false;
 function heroIntro() {
   const tl = gsap.timeline({ defaults: { ease: EASE.in } });
   tl.from(heroChars, { yPercent: 110, duration: 1.2, stagger: 0.04 }, 0)
@@ -187,7 +188,9 @@ function heroIntro() {
     .fromTo('.hero__hotspot img', { clipPath: 'inset(0% 100% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'power2.out' }, 0.6)
     .from('.hotspot__pulse', { opacity: 0, duration: 0.4 }, 0.6)
     .from('[data-hero-card]', { y: 40, opacity: 0, duration: 1 }, 1.2)
-    .from('[data-hero-reviews] > *', { y: 30, opacity: 0, duration: 1, stagger: 0.1 }, 1.0);
+    .from('[data-hero-reviews] > *', { y: 30, opacity: 0, duration: 1, stagger: 0.1 }, 1.0)
+    // once the letters have risen, let them move freely so they can react to the cursor
+    .add(() => { heroChars.forEach((c) => (c.parentNode.style.overflow = 'visible')); heroLive = true; }, 1.7);
   return tl;
 }
 
@@ -215,6 +218,41 @@ function heroScroll() {
     });
   }
   $('[data-hotspot]').addEventListener('click', () => lenis.scrollTo('#showcase', { duration: 1.6 }));
+  heroCursor();
+}
+
+// Hero cursor: a soft light follows the pointer, and the "Amplified" letters near it lift and brighten.
+function heroCursor() {
+  if (!finePointer) return;
+  const hero = $('[data-hero]');
+  const spot = $('[data-hero-spot]');
+  const sx = gsap.quickTo(spot, 'x', { duration: 0.9, ease: 'power3' });
+  const sy = gsap.quickTo(spot, 'y', { duration: 0.9, ease: 'power3' });
+  const letters = heroChars.map((c) => {
+    const l = { el: c, b: { v: 1 }, y: gsap.quickTo(c, 'y', { duration: 0.7, ease: 'power3' }) };
+    l.bTo = gsap.quickTo(l.b, 'v', { duration: 0.7, ease: 'power3', onUpdate: () => (c.style.filter = `brightness(${l.b.v.toFixed(3)})`) });
+    return l;
+  });
+  hero.addEventListener('pointermove', (e) => {
+    const r = hero.getBoundingClientRect();
+    sx(e.clientX - r.left);
+    sy(e.clientY - r.top);
+    gsap.to(spot, { opacity: 1, duration: 0.6, overwrite: 'auto' });
+    if (!heroLive) return;
+    const reach = 22 * rem();
+    letters.forEach((l) => {
+      const b = l.el.parentNode.getBoundingClientRect(); // the wrapper is not moved by this effect
+      const d = Math.hypot(b.left + b.width / 2 - e.clientX, b.top + b.height / 2 - e.clientY);
+      const k = Math.max(0, 1 - d / reach);
+      const t = k * k * (3 - 2 * k);
+      l.y(-t * 2.4 * rem());
+      l.bTo(1 + t * 0.35);
+    });
+  });
+  hero.addEventListener('pointerleave', () => {
+    gsap.to(spot, { opacity: 0, duration: 0.8, overwrite: 'auto' });
+    letters.forEach((l) => { l.y(0); l.bTo(1); });
+  });
 }
 
 /* ------------------------------------------------ T1: hero -> advantages */
@@ -246,7 +284,7 @@ function splitLines(h2) {
 function advSection() {
   const sec = $('[data-adv]');
   const lines = splitLines($('[data-lines]', sec));
-  gsap.from(lines, { yPercent: 100, duration: 0.8, stagger: 0.08, ease: EASE.in, scrollTrigger: { trigger: sec, start: 'top 80%' } });
+  gsap.from(lines, { yPercent: 100, filter: 'blur(8px)', duration: 1, stagger: 0.1, ease: EASE.in, scrollTrigger: { trigger: sec, start: 'top 80%' } });
   $$('[data-fade]', sec).forEach((el) =>
     gsap.from(el, { y: 30, opacity: 0, duration: 0.8, ease: EASE.in, scrollTrigger: { trigger: el, start: 'top 85%' } }),
   );
@@ -258,7 +296,15 @@ function advSection() {
     .from(cards.map((c) => $('.adv-card__panel', c)), { y: 40, opacity: 0, duration: 0.9, stagger: 0.12, ease: EASE.in }, 0.35)
     .fromTo('.adv-card__hotspot.draw', { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'power2.out' }, 0.7)
     .fromTo('.adv-card__hs2.draw-rev', { clipPath: 'inset(0% 0% 0% 100%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'power2.out' }, 0.8);
+  tl.from(cards.map((c) => $('.adv-card__btn', c)), { scale: 0, rotation: -90, duration: 0.8, stagger: 0.12, ease: 'back.out(1.7)' }, 0.5)
+    .from('.adv__nav .round-btn', { scale: 0.6, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'back.out(1.7)' }, 0.6);
   $$('[data-counter]', sec).forEach((el, i) => tl.add(counter(el), 0.4 + i * 0.12));
+
+  // T2: the advantages content drifts up and dims as the testimonials scroll over it
+  gsap.to([$('.adv__head', sec), $('[data-adv-slider]', sec), $('.adv__foot', sec)], {
+    yPercent: -12, opacity: 0.35, ease: 'none',
+    scrollTrigger: { trigger: '[data-testi]', start: 'top 85%', end: 'top 15%', scrub: true },
+  });
 
   // speakers rotate gently with scroll
   $$('[data-adv-rotate]', sec).forEach((img, i) =>
@@ -270,16 +316,37 @@ function advSection() {
 }
 
 /* ------------------------------------------------ T2 + TESTIMONIALS */
-function testiSection() {
+function testiSection(mm) {
   const sec = $('[data-testi]');
   const tiles = $$('.tiles i', sec);
   gsap.from(tiles, { opacity: 0, duration: 0.6, ease: 'power2.out', stagger: { each: 0.05, from: 'random' }, scrollTrigger: { trigger: sec, start: 'top 70%' } });
 
   const words = new SplitType($('[data-words]', sec), { types: 'words', tagName: 'span' }).words;
   maskEach(words);
-  gsap.from(words, { yPercent: 110, duration: 0.9, stagger: 0.08, ease: EASE.in, delay: 0.3, scrollTrigger: { trigger: sec, start: 'top 70%' } });
+  gsap.from(words, { yPercent: 110, filter: 'blur(8px)', duration: 1, stagger: 0.09, ease: EASE.in, delay: 0.2, scrollTrigger: { trigger: sec, start: 'top 70%' } });
 
-  gsap.from($$('.swiper-slide', sec), { x: 60, opacity: 0, duration: 0.8, stagger: 0.12, ease: EASE.in, scrollTrigger: { trigger: '[data-testi-slider]', start: 'top 80%' } });
+  mm.add('(max-width: 900px)', () => {
+    gsap.from($$('.swiper-slide', sec), { x: 60, opacity: 0, duration: 0.8, stagger: 0.12, ease: EASE.in, scrollTrigger: { trigger: '[data-testi-slider]', start: 'top 80%' } });
+  });
+  // desktop: only the centre card at first; scrolling slides the left and right cards out from behind it
+  mm.add('(min-width: 901px)', () => {
+    const hold = (on) => {
+      testiSwiper.allowTouchMove = !on;
+      if (!testiSwiper.autoplay) return;
+      if (on) testiSwiper.autoplay.stop(); else testiSwiper.autoplay.start();
+    };
+    hold(true);
+    gsap.from('[data-testi] .swiper-slide-active', { y: 50, opacity: 0, duration: 1, ease: EASE.in, clearProps: 'transform,opacity', scrollTrigger: { trigger: '[data-testi-slider]', start: 'top 85%' } });
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: sec, start: 'center center', end: '+=70%', pin: true, scrub: 1,
+        onLeave: () => hold(false), onEnterBack: () => hold(true),
+      },
+    })
+      .fromTo(sec, { '--spread': 0 }, { '--spread': 1, ease: 'power2.inOut', duration: 1 })
+      .to({}, { duration: 0.15 });
+    return () => { sec.style.removeProperty('--spread'); hold(false); };
+  });
   gsap.from('.testi__nav', { y: 20, opacity: 0, duration: 0.6, scrollTrigger: { trigger: '.testi__nav', start: 'top 95%' } });
 
   // tile spotlight under the cursor
@@ -383,14 +450,14 @@ function partnersSection(mm) {
     current = i;
     items.forEach((b, j) => b.classList.toggle('is-active', j === i));
     gsap.timeline({ overwrite: true })
-      .to(body.children, { opacity: 0, y: -12, duration: 0.2, ease: 'power2.in', stagger: 0.03 })
+      .to(body.children, { opacity: 0, y: -12, filter: 'blur(6px)', duration: 0.2, ease: 'power2.in', stagger: 0.03 })
       .add(() => {
         fTitle.textContent = FEATURES[i].title;
         fValue.textContent = FEATURES[i].value;
         fDesc.textContent = FEATURES[i].desc;
         card.classList.remove('is-pulse'); void card.offsetWidth; card.classList.add('is-pulse');
       })
-      .fromTo(body.children, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out', stagger: 0.05 });
+      .fromTo(body.children, { opacity: 0, y: 12, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.45, ease: 'power3.out', stagger: 0.05 });
   }
 
   items.forEach((b) =>
@@ -402,7 +469,7 @@ function partnersSection(mm) {
   );
 
   const lines = splitLines($('[data-lines]', sec));
-  gsap.from(lines, { yPercent: 100, duration: 0.8, stagger: 0.08, ease: EASE.in, scrollTrigger: { trigger: sec, start: 'top 70%' } });
+  gsap.from(lines, { yPercent: 100, filter: 'blur(8px)', duration: 1, stagger: 0.1, ease: EASE.in, scrollTrigger: { trigger: sec, start: 'top 70%' } });
   gsap.from('.features', { y: 30, opacity: 0, duration: 0.8, ease: EASE.in, scrollTrigger: { trigger: sec, start: 'top 55%' } });
 
   // T4: the light strip switches on from the bottom up
@@ -420,6 +487,12 @@ function partnersSection(mm) {
       onUpdate: (self) => setFeature(Math.min(FEATURES.length - 1, Math.floor(self.progress * FEATURES.length))),
     });
     gsap.to('[data-tower]', { rotation: 1.5, y: '-3rem', ease: 'none', scrollTrigger: { trigger: stage, start: () => st.start, end: () => st.end, scrub: true } });
+    gsap.fromTo('[data-features-progress]', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: stage, start: () => st.start, end: () => st.end, scrub: true } });
+    // the title would sit cut off at the top while the stage is pinned, so it lifts away as the pin begins
+    gsap.to($('[data-lines]', sec), {
+      autoAlpha: 0, y: '-6rem', filter: 'blur(6px)', ease: 'none',
+      scrollTrigger: { trigger: stage, start: () => st.start - innerHeight * 0.1, end: () => st.start + innerHeight * 0.12, scrub: true },
+    });
     return () => { st = null; };
   });
   mm.add('(max-width: 900px)', () => {
@@ -446,6 +519,7 @@ function footerSection() {
     });
     footer.addEventListener('pointerleave', () => gx(50));
   }
+  gsap.from('[data-credit] > * > *', { y: 24, opacity: 0, duration: 0.8, stagger: 0.06, ease: EASE.in, scrollTrigger: { trigger: '[data-credit]', start: 'top 95%' } });
   gsap.from('[data-col], .footer__legal, .socials', { y: 30, opacity: 0, duration: 0.8, stagger: 0.08, ease: EASE.in, scrollTrigger: { trigger: footer, start: 'top 85%' } });
 }
 
@@ -499,7 +573,7 @@ preload().then(() => {
   heroScroll();
   t1(mm);
   advSection();
-  testiSection();
+  testiSection(mm);
   showSection(mm);
   partnersSection(mm);
   footerSection();
