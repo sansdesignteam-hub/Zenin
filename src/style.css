@@ -136,7 +136,9 @@ a:hover .round-btn img, .adv-card:hover .adv-card__btn img { transform: rotate(4
 .hero__title { position: absolute; left: 0; right: 0; top: 21.7rem; }
 /* soft light that follows the cursor across the hero */
 .hero__spot { position: absolute; left: 0; top: 0; z-index: 1; width: 80rem; height: 80rem; margin: -40rem 0 0 -40rem; border-radius: 50%; pointer-events: none; opacity: 0; mix-blend-mode: screen;
-  background: radial-gradient(circle, rgba(160,200,255,.26) 0%, rgba(110,160,230,.12) 30%, rgba(80,120,200,0) 65%); }
+  background: radial-gradient(circle, rgba(160,200,255,.34) 0%, rgba(110,160,230,.16) 30%, rgba(80,120,200,0) 65%); }
+/* headroom so letters lifted by the cursor are not clipped (overflow: visible would break the gradient text) */
+.hero__title .mask-inline { padding-top: .2em; margin-top: -.2em; }
 .hero__speaker-wrap { position: absolute; left: 50%; top: 12.2rem; width: 176.18rem; height: 98.83rem; margin-left: -88.09rem; will-change: transform; }
 .hero__speaker { width: 100%; height: 100%; object-fit: cover; }
 .hero__fade { position: absolute; left: 0; right: 0; bottom: 0; height: 40.1rem; background: linear-gradient(0deg, #050505, rgba(5,5,5,0)); pointer-events: none; }

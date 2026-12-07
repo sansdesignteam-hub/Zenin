@@ -189,8 +189,8 @@ function heroIntro() {
     .from('.hotspot__pulse', { opacity: 0, duration: 0.4 }, 0.6)
     .from('[data-hero-card]', { y: 40, opacity: 0, duration: 1 }, 1.2)
     .from('[data-hero-reviews] > *', { y: 30, opacity: 0, duration: 1, stagger: 0.1 }, 1.0)
-    // once the letters have risen, let them move freely so they can react to the cursor
-    .add(() => { heroChars.forEach((c) => (c.parentNode.style.overflow = 'visible')); heroLive = true; }, 1.7);
+    // once the letters have risen they start reacting to the cursor (the masks have headroom in CSS)
+    .add(() => { heroLive = true; }, 1.7);
   return tl;
 }
 
