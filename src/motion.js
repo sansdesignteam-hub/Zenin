@@ -146,6 +146,8 @@ function initSliders() {
   // once someone uses the controls, autoplay must not move the cards under them
   let manual = false;
   $$('.testi__nav .car-btn').forEach((b) => b.addEventListener('click', () => { manual = true; testiSwiper.autoplay?.stop(); }));
+  $('.testi__nav').addEventListener('pointerenter', () => testiSwiper.autoplay?.stop());
+  $('.testi__nav').addEventListener('pointerleave', () => { if (!manual && !reduce) testiSwiper.autoplay?.start(); });
   testiSwiper.on('autoplayStart', () => { if (manual) testiSwiper.autoplay.stop(); });
   window.addEventListener('resize', () => {
     [advSwiper, testiSwiper].forEach((s) => { s.params.spaceBetween = 2 * rem(); s.update(); });

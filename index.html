@@ -3,6 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    // the intro waits for the product photo, but never longer than 2.5 s
+    document.documentElement.classList.add('is-waiting');
+    function heroReady() { document.documentElement.classList.remove('is-waiting'); }
+    setTimeout(heroReady, 2500);
+  </script>
   <title>Zenin, Amplified</title>
   <meta name="description" content="Zenin premium speakers. Deep bass, crisp highs and up to 42 hours of playback." />
   <meta name="theme-color" content="#020206" />
@@ -14,11 +20,8 @@
   <link rel="stylesheet" href="/src/site.css" />
 </head>
 <body>
-  <!-- Loading counter: sits over the visible hero and never blocks it -->
-  <div class="preloader" aria-hidden="true">
-    <div class="preloader__count"></div>
-    <div class="preloader__bar"><i></i></div>
-  </div>
+  <!-- Loader: only the light ring glows in the dark, then the light opens up the hero (see "intro" in style.css) -->
+  <div class="loader" aria-hidden="true"><span class="loader__count"></span><span class="loader__bar"><i></i></span></div>
 
   <!-- Custom cursor -->
   <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
@@ -51,9 +54,10 @@
         <img class="hero__waves" src="/assets/hero/waves.webp" alt="" aria-hidden="true" width="1024" height="575" />
         <h1 class="hero__title amp" data-hero-title aria-label="Amplified"><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:0">A</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:1">m</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:2">p</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:3">l</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:4">i</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:5">f</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:6">i</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:7">e</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:8">d</span></span></h1>
         <div class="hero__speaker-wrap" data-hero-speaker>
-          <img class="hero__speaker" fetchpriority="high" src="/assets/hero/speaker.webp" alt="Zenin speaker with a glowing light ring" width="1312" height="736" />
+          <img class="hero__speaker" onload="heroReady()" onerror="heroReady()" fetchpriority="high" src="/assets/hero/speaker.webp" alt="Zenin speaker with a glowing light ring" width="1312" height="736" />
         </div>
         <div class="hero__fade" aria-hidden="true"></div>
+        <div class="hero__dark" aria-hidden="true"></div>
         <div class="hero__shade" aria-hidden="true" data-hero-shade></div>
 
         <button class="hotspot hero__hotspot" data-hotspot data-cursor="View" aria-label="See price">

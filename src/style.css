@@ -91,28 +91,37 @@ a:hover .round-btn img, .adv-card:hover .adv-card__btn img { transform: rotate(4
 .roll > span::after { content: attr(data-text); position: absolute; left: 0; top: 100%; }
 .roll:hover > span, .roll:focus-visible > span { transform: translateY(-100%); }
 
-/* ---------- preloader ---------- */
+/* ---------- loader ---------- */
 @property --n { syntax: '<integer>'; inherits: true; initial-value: 0; }
-.preloader { position: fixed; inset: 0; z-index: 60; pointer-events: none; animation: load-out .4s 1s ease-out both; }
-.preloader__count { position: absolute; right: 4.6rem; bottom: 3.4rem; font-family: var(--serif); font-size: 12rem; line-height: 1; color: rgba(255,255,255,.9); font-variant-numeric: tabular-nums; animation: load-count 1s ease-in-out both; counter-reset: load var(--n); }
-.preloader__count::before { content: counter(load); }
-.preloader__bar { position: absolute; left: 4.6rem; right: 4.6rem; bottom: 2.4rem; height: 1px; background: rgba(255,255,255,.12); }
-.preloader__bar i { display: block; height: 100%; width: 100%; background: var(--cyan); transform-origin: left; animation: load-bar 1s ease-in-out both; }
+.loader { position: fixed; left: 50%; bottom: 5.6rem; z-index: 60; display: grid; justify-items: center; gap: 1.4rem; margin-left: -8rem; width: 16rem; pointer-events: none; animation: load-out .3s .7s ease-out both; }
+/* on tall screens the next section shows below the hero: keep it dark too */
+.loader::before { content: ''; position: fixed; z-index: -1; left: 0; right: 0; top: 105rem; bottom: 0; background: #020206; }
+.loader__count { font-size: 1.4rem; line-height: 1; font-weight: 500; letter-spacing: .04em; color: rgba(255,255,255,.75); font-variant-numeric: tabular-nums; animation: load-count .7s cubic-bezier(.45,0,.2,1) both; counter-reset: load var(--n); }
+.loader__count::before { content: counter(load) '%'; }
+.loader__bar { width: 100%; height: 1px; background: rgba(255,255,255,.16); }
+.loader__bar i { display: block; height: 100%; background: #fff; transform-origin: left; animation: load-bar .7s cubic-bezier(.45,0,.2,1) both; }
 @keyframes load-count { from { --n: 0; } to { --n: 100; } }
 @keyframes load-bar { from { transform: scaleX(0); } }
 @keyframes load-out { to { opacity: 0; visibility: hidden; } }
 
-/* ---------- intro: CSS only, starts with the first paint; the product itself is never hidden ---------- */
-.hero__title .char { position: relative; display: inline-block; animation: rise 1.2s calc(.1s + var(--i) * .04s) var(--ease-out) backwards; }
-.hero__glow { animation: fade 1.4s ease-out backwards; }
-.nav__inner { animation: drop 1s .3s var(--ease-out) backwards; }
-.hero__hotspot img { animation: wipe .8s .6s ease-out backwards; }
-.price-card { animation: lift 1s 1.25s var(--ease-out) backwards; }
-.hero__reviews > * { animation: lift 1s 1.15s var(--ease-out) backwards; }
+/* ---------- intro: CSS only, one step after the other ----------
+   0.0 s  the light ring glows in the dark    0.5 s  the light opens up the scene
+   0.65 s the title rises                     1.1 s  navigation, hotspot, price and reviews */
+.hero__dark { position: absolute; left: 50%; top: 44.5rem; z-index: 4; width: 400rem; height: 300rem; margin: -150rem 0 0 -200rem; pointer-events: none; opacity: 0; visibility: hidden;
+  background: radial-gradient(27rem 12rem at 50% 50%, rgba(2,2,6,0) 0%, rgba(2,2,6,.1) 55%, rgba(2,2,6,.9) 88%, #020206 100%);
+  animation: open-up 1.3s .5s cubic-bezier(.5,0,.2,1) backwards; }
+@keyframes open-up { from { transform: none; opacity: 1; visibility: visible; } 60% { opacity: .75; } to { transform: scale(4); opacity: 0; visibility: hidden; } }
+.hero__title .char { position: relative; display: inline-block; animation: rise 1.2s calc(.65s + var(--i) * .035s) var(--ease-out) backwards; }
+.hero__glow { animation: fade 1.2s .6s ease-out backwards; }
+.nav__links { animation: fade .7s 1.1s ease-out backwards; }
+.hotspot__pulse { opacity: 0; }
+.hero__hotspot img { animation: wipe .7s 1.1s ease-out backwards; }
+.price-card { animation: lift .9s 1.15s var(--ease-out) backwards; }
+.hero__reviews > * { animation: lift .9s 1.15s var(--ease-out) backwards; }
 .hero__reviews > * + * { animation-delay: 1.25s; }
+.is-waiting :is(.loader, .loader *, .hero__dark, .hero__title .char, .hero__glow, .nav__links, .hero__hotspot img, .price-card, .hero__reviews > *, .hotspot__pulse) { animation-play-state: paused; }
 @keyframes rise { from { transform: translateY(115%); } }
 @keyframes fade { from { opacity: 0; } }
-@keyframes drop { from { transform: translateY(-30px); opacity: 0; } }
 @keyframes lift { from { transform: translateY(40px); opacity: 0; } }
 @keyframes wipe { from { clip-path: inset(0% 100% 100% 0%); } to { clip-path: inset(0% 0% 0% 0%); } }
 .logo-text {
@@ -169,7 +178,7 @@ a:hover .round-btn img, .adv-card:hover .adv-card__btn img { transform: rotate(4
 
 .hotspot { position: absolute; display: block; }
 .hotspot img { width: 100%; height: 100%; }
-.hotspot__pulse { position: absolute; left: 0; top: 0; width: 8.4rem; height: 8.4rem; border-radius: 50%; border: 1px solid rgba(255,255,255,.6); animation: pulse 2.2s ease-out infinite; pointer-events: none; }
+.hotspot__pulse { position: absolute; left: 0; top: 0; width: 8.4rem; height: 8.4rem; border-radius: 50%; border: 1px solid rgba(255,255,255,.6); animation: pulse 2.2s 1.8s ease-out infinite; pointer-events: none; }
 .hotspot:hover .hotspot__pulse { animation-duration: 1.2s; }
 @keyframes pulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.7); opacity: 0; } }
 .hero__hotspot, .hero__reviews, .price-card { z-index: 2; }
@@ -418,6 +427,9 @@ a:hover .round-btn img, .adv-card:hover .adv-card__btn img { transform: rotate(4
   .hero__waves { width: 76.49rem; height: 42.91rem; margin-left: -38.25rem; top: 15.58rem; } /* same scale/offset as the speaker layer, which it contains */
   .amp { font-size: 9.8rem; letter-spacing: -0.2rem; }
   .hero__title { top: 15rem; }
+  .hero__dark { top: 28.8rem; background: radial-gradient(13rem 6rem at 50% 50%, rgba(2,2,6,0) 0%, rgba(2,2,6,.1) 55%, rgba(2,2,6,.9) 88%, #020206 100%); }
+  .loader { bottom: 4.8rem; }
+  .loader::before { top: 84rem; }
   .hero__speaker-wrap { width: 82rem; height: 46rem; margin-left: -41rem; top: 14rem; }
   .hero__hotspot { left: 19.5rem; top: 38rem; width: 15rem; height: 10.7rem; }
   .hotspot__pulse { width: 3.8rem; height: 3.8rem; }
@@ -519,8 +531,8 @@ a:hover .round-btn img, .adv-card:hover .adv-card__btn img { transform: rotate(4
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hotspot__pulse, .preloader, .preloader *, .hero__title .char, .hero__glow, .nav__inner, .hero__hotspot img, .price-card, .hero__reviews > * { animation: none; }
-  .preloader { display: none; }
+  .hotspot__pulse, .hero__title .char, .hero__glow, .nav__links, .hero__hotspot img, .price-card, .hero__reviews > * { animation: none; }
+  .loader, .hero__dark { display: none; }
   .roll > span, .shine { transition: none; }
 }
 
