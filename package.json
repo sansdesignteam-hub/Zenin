@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "vite",
     "assets": "node scripts/fetch-assets.mjs",
-    "build": "node scripts/fetch-assets.mjs && vite build",
+    "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {

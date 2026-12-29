@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    // the intro waits for the product photo, but never longer than 2.5 s
+    document.documentElement.classList.add('is-waiting');
+    function heroReady() { document.documentElement.classList.remove('is-waiting'); }
+    setTimeout(heroReady, 2500);
+  </script>
   <title>Zenin, Amplified</title>
   <meta name="description" content="Zenin premium speakers. Deep bass, crisp highs and up to 42 hours of playback." />
   <meta name="theme-color" content="#020206" />
   <link rel="icon" href="/assets/logomark.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inclusive+Sans&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=Manrope:wght@600&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="/assets/hero/speaker.png" />
+  <link rel="preload" as="image" href="/assets/hero/speaker.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="/assets/hero/waves.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="font" href="/assets/fonts/instrument-serif.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/instrument-sans.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/src/site.css" />
 </head>
 <body>
-  <!-- Preloader -->
-  <div class="preloader" aria-hidden="true">
-    <div class="preloader__brand">
-      <img src="/assets/logomark.svg" alt="" width="40" height="43" />
-      <span class="logo-text">Zenin</span>
-    </div>
-    <div class="preloader__count"><span data-count>0</span></div>
-    <div class="preloader__bar"><i></i></div>
-  </div>
+  <!-- Loader: light runs around the speaker ring as the progress, then opens up the hero (see "intro" in style.css) -->
+  <div class="loader" aria-hidden="true"><span class="loader__count"></span></div>
 
   <!-- Custom cursor -->
   <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
@@ -50,27 +50,30 @@
       <!-- 1. HERO -->
       <section class="hero" data-hero>
         <div class="hero__glow" aria-hidden="true"></div>
-        <img class="hero__waves" src="/assets/hero/waves.png" alt="" aria-hidden="true" />
-        <h1 class="hero__title amp" data-hero-title>Amplified</h1>
+        <div class="hero__spot" data-hero-spot aria-hidden="true"></div>
+        <img class="hero__waves" src="/assets/hero/waves.webp" alt="" aria-hidden="true" width="1024" height="575" />
+        <h1 class="hero__title amp" data-hero-title aria-label="Amplified"><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:0">A</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:1">m</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:2">p</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:3">l</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:4">i</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:5">f</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:6">i</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:7">e</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:8">d</span></span></h1>
         <div class="hero__speaker-wrap" data-hero-speaker>
-          <img class="hero__speaker" src="/assets/hero/speaker.png" alt="Zenin speaker with a glowing light ring" />
+          <img class="hero__speaker" onload="heroReady()" onerror="heroReady()" fetchpriority="high" src="/assets/hero/speaker.webp" alt="Zenin speaker with a glowing light ring" width="1312" height="736" />
+          <span class="ring" aria-hidden="true"></span>
         </div>
         <div class="hero__fade" aria-hidden="true"></div>
+        <div class="hero__dark" aria-hidden="true"></div>
         <div class="hero__shade" aria-hidden="true" data-hero-shade></div>
 
-        <button class="hotspot hero__hotspot" data-hotspot data-cursor="Lihat" aria-label="See price">
+        <button class="hotspot hero__hotspot" data-hotspot data-cursor="View" aria-label="See price">
           <img src="/assets/hero/hotspot.svg" alt="" />
           <span class="hotspot__pulse"></span>
         </button>
 
         <div class="hero__reviews" data-hero-reviews>
           <div class="avatars">
-            <span class="avatar" style="--bg:#ffbc99"><img src="/assets/hero/avatar-1.png" alt="" /></span>
-            <span class="avatar" style="--bg:#ffd88d"><img src="/assets/hero/avatar-2.png" alt="" /></span>
-            <span class="avatar" style="--bg:#b5e4ca"><img src="/assets/hero/avatar-3.png" alt="" /></span>
+            <span class="avatar" style="--bg:#ffbc99"><img src="/assets/hero/avatar-1.webp" alt="" width="54" height="54" /></span>
+            <span class="avatar" style="--bg:#ffd88d"><img src="/assets/hero/avatar-2.webp" alt="" width="54" height="54" /></span>
+            <span class="avatar" style="--bg:#b5e4ca"><img src="/assets/hero/avatar-3.webp" alt="" width="54" height="54" /></span>
           </div>
           <div class="rating">
-            <div class="stars" aria-label="5 out of 5 stars">
+            <div class="stars" role="img" aria-label="5 out of 5 stars">
               <img src="/assets/hero/star.svg" alt="" /><img src="/assets/hero/star.svg" alt="" /><img src="/assets/hero/star.svg" alt="" /><img src="/assets/hero/star.svg" alt="" /><img src="/assets/hero/star.svg" alt="" />
             </div>
             <p>18,921 (reviews)</p>
@@ -79,7 +82,7 @@
 
         <a href="#showcase" class="price-card" data-tilt data-hero-card data-cursor="Shop">
           <span class="price-card__box"><span class="shine"></span></span>
-          <span class="price-card__thumb"><img src="/assets/hero/speaker.png" alt="" /></span>
+          <span class="price-card__thumb"><img src="/assets/hero/speaker.webp" alt="" width="1312" height="736" /></span>
           <span class="price-card__text">
             <strong>$430</strong>
             <span>Accompany you in your free time with a loud voice</span>
@@ -90,7 +93,7 @@
 
       <!-- 2. ADVANTAGES -->
       <section class="adv" id="advantages" data-adv>
-        <img class="dots dots--adv" src="/assets/adv/dots.svg" alt="" aria-hidden="true" />
+        <img class="dots dots--adv" src="/assets/adv/dots.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <div class="adv__head">
           <h2 class="h2 grad" data-lines>Advantages You Won't Find Elsewhere.</h2>
           <p class="adv__lead" data-fade>We design and curate premium glassware that balances timeless aesthetics, durability, and everyday comfort. your speaker delivers pure energy with every beat</p>
@@ -103,13 +106,13 @@
               <div class="adv-card__inner" data-card-reveal>
                 <span class="adv-card__bg"></span>
                 <span class="adv-card__glow"></span>
-                <img class="adv-card__img" data-adv-rotate src="/assets/adv/speaker-green.png" alt="Zenin speaker with green light ring" />
-                <span class="round-btn round-btn--lg adv-card__btn"><img src="/assets/icons/arrow-up.svg" alt="" /></span>
+                <img class="adv-card__img" data-adv-rotate src="/assets/adv/speaker-green.webp" alt="Zenin speaker with green light ring" width="1024" height="1024" loading="lazy" decoding="async" />
+                <a href="#showcase" class="round-btn round-btn--lg adv-card__btn" aria-label="See battery life"><img src="/assets/icons/arrow-up.svg" alt="" loading="lazy" decoding="async" /></a>
                 <div class="glass adv-card__panel">
                   <p>non-stop playback time tested across multiple real-world conditions, keeping your rhythm alive day and night.</p>
                   <strong><span data-counter="38">38</span> hrs</strong>
                 </div>
-                <img class="adv-card__hotspot draw" src="/assets/adv/hotspot.svg" alt="" />
+                <img class="adv-card__hotspot draw" src="/assets/adv/hotspot.svg" alt="" loading="lazy" decoding="async" />
               </div>
             </article>
             <!-- violet card -->
@@ -117,16 +120,16 @@
               <div class="adv-card__inner" data-card-reveal>
                 <span class="adv-card__bg"></span>
                 <span class="adv-card__glow"></span>
-                <span class="round-btn round-btn--lg adv-card__btn"><img src="/assets/icons/arrow-up.svg" alt="" /></span>
+                <a href="#partners" class="round-btn round-btn--lg adv-card__btn" aria-label="See connectivity"><img src="/assets/icons/arrow-up.svg" alt="" loading="lazy" decoding="async" /></a>
                 <div class="glass adv-card__panel">
                   <p>Data points collected to fine-tune Spiky's adaptive sound engine — ensuring balance in every environment.</p>
                   <strong><span data-counter="1.8" data-decimals="1">1.8</span>m</strong>
                 </div>
-                <img class="adv-card__img" data-adv-rotate src="/assets/adv/speaker-violet.png" alt="Zenin speaker with violet light ring" />
+                <img class="adv-card__img" data-adv-rotate src="/assets/adv/speaker-violet.webp" alt="Zenin speaker with violet light ring" width="1024" height="1024" loading="lazy" decoding="async" />
                 <span class="adv-card__hs2 draw-rev">
-                  <img class="hs-line" src="/assets/adv/line.svg" alt="" />
-                  <img class="hs-ring" src="/assets/adv/ring.svg" alt="" />
-                  <img class="hs-dot" src="/assets/adv/dot.svg" alt="" />
+                  <img class="hs-line" src="/assets/adv/line.svg" alt="" loading="lazy" decoding="async" />
+                  <img class="hs-ring" src="/assets/adv/ring.svg" alt="" loading="lazy" decoding="async" />
+                  <img class="hs-dot" src="/assets/adv/dot.svg" alt="" loading="lazy" decoding="async" />
                 </span>
               </div>
             </article>
@@ -135,29 +138,29 @@
               <div class="adv-card__inner">
                 <span class="adv-card__bg"></span>
                 <span class="adv-card__glow"></span>
-                <img class="adv-card__img" data-adv-rotate src="/assets/adv/speaker-green.png" alt="" />
-                <span class="round-btn round-btn--lg adv-card__btn"><img src="/assets/icons/arrow-up.svg" alt="" /></span>
+                <img class="adv-card__img" data-adv-rotate src="/assets/adv/speaker-green.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async" />
+                <a href="#showcase" class="round-btn round-btn--lg adv-card__btn" aria-label="See battery life" tabindex="-1"><img src="/assets/icons/arrow-up.svg" alt="" loading="lazy" decoding="async" /></a>
                 <div class="glass adv-card__panel">
                   <p>non-stop playback time tested across multiple real-world conditions, keeping your rhythm alive day and night.</p>
                   <strong>38 hrs</strong>
                 </div>
-                <img class="adv-card__hotspot" src="/assets/adv/hotspot.svg" alt="" />
+                <img class="adv-card__hotspot" src="/assets/adv/hotspot.svg" alt="" loading="lazy" decoding="async" />
               </div>
             </article>
             <article class="swiper-slide adv-card adv-card--violet" aria-hidden="true">
               <div class="adv-card__inner">
                 <span class="adv-card__bg"></span>
                 <span class="adv-card__glow"></span>
-                <span class="round-btn round-btn--lg adv-card__btn"><img src="/assets/icons/arrow-up.svg" alt="" /></span>
+                <a href="#partners" class="round-btn round-btn--lg adv-card__btn" aria-label="See connectivity" tabindex="-1"><img src="/assets/icons/arrow-up.svg" alt="" loading="lazy" decoding="async" /></a>
                 <div class="glass adv-card__panel">
                   <p>Data points collected to fine-tune Spiky's adaptive sound engine — ensuring balance in every environment.</p>
                   <strong>1.8m</strong>
                 </div>
-                <img class="adv-card__img" data-adv-rotate src="/assets/adv/speaker-violet.png" alt="" />
+                <img class="adv-card__img" data-adv-rotate src="/assets/adv/speaker-violet.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async" />
                 <span class="adv-card__hs2">
-                  <img class="hs-line" src="/assets/adv/line.svg" alt="" />
-                  <img class="hs-ring" src="/assets/adv/ring.svg" alt="" />
-                  <img class="hs-dot" src="/assets/adv/dot.svg" alt="" />
+                  <img class="hs-line" src="/assets/adv/line.svg" alt="" loading="lazy" decoding="async" />
+                  <img class="hs-ring" src="/assets/adv/ring.svg" alt="" loading="lazy" decoding="async" />
+                  <img class="hs-dot" src="/assets/adv/dot.svg" alt="" loading="lazy" decoding="async" />
                 </span>
               </div>
             </article>
@@ -165,10 +168,10 @@
         </div>
 
         <div class="adv__foot">
-          <div class="adv__nav">
-            <button class="round-btn round-btn--lg round-btn--light" data-adv-prev aria-label="Previous card"><img class="flip-x" src="/assets/icons/arrow-right-dark.svg" alt="" /></button>
-            <button class="round-btn round-btn--lg" data-adv-next aria-label="Next card"><img class="rot-45" src="/assets/icons/arrow-up-alt.svg" alt="" /></button>
-          </div>
+          <div class="car-nav adv__nav">
+          <button class="car-btn car-btn--prev" data-adv-prev aria-label="Previous card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7" /></svg></button>
+          <button class="car-btn" data-adv-next aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7" /></svg></button>
+        </div>
           <p class="adv__note" data-fade>We design premium glassware that combines timeless aesthetics, durable craftsmanship, and a refined feel for everyday enjoyment.</p>
         </div>
       </section>
@@ -184,25 +187,25 @@
         <div class="testi__row">
           <span class="testi__stub" aria-hidden="true"></span>
           <div class="swiper testi__slider" data-testi-slider data-cursor="Drag">
-            <div class="swiper-wrapper" data-testi-cards></div>
+            <div class="swiper-wrapper" data-testi-cards><!-- testimonials --></div>
           </div>
           <span class="testi__stub" aria-hidden="true"></span>
         </div>
 
-        <div class="testi__nav">
-          <button class="sq-btn" data-testi-prev aria-label="Previous testimonial"><img src="/assets/icons/chev-left.svg" alt="" class="rot-180" /></button>
-          <button class="sq-btn" data-testi-next aria-label="Next testimonial"><img src="/assets/icons/chev-right.svg" alt="" /></button>
+        <div class="car-nav testi__nav">
+          <button class="car-btn car-btn--prev" data-testi-prev aria-label="Previous testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7" /></svg></button>
+          <button class="car-btn" data-testi-next aria-label="Next testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7" /></svg></button>
         </div>
       </section>
 
       <!-- 4. GREEN SHOWCASE -->
       <section class="show" id="showcase" data-show>
         <div class="show__stage" data-show-stage>
-          <img class="dots" src="/assets/dots.svg" alt="" aria-hidden="true" />
+          <img class="dots" src="/assets/dots.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
           <div class="show__panel" data-show-panel></div>
           <p class="show__title amp" data-show-title aria-hidden="true">Amplified</p>
-          <img class="show__speakers" data-show-speakers src="/assets/green/speakers.png" alt="Two Zenin speakers with green light rings" />
-          <img class="show__hotspot draw" data-show-hotspot src="/assets/green/hotspot.svg" alt="" />
+          <img class="show__speakers" data-show-speakers src="/assets/green/speakers.webp" alt="Two Zenin speakers with green light rings" width="1024" height="1024" loading="lazy" decoding="async" />
+          <img class="show__hotspot draw" data-show-hotspot src="/assets/green/hotspot.svg" alt="" loading="lazy" decoding="async" />
 
           <div class="spec-card spec-card--green show__freq" data-show-freq>
             <span class="spec-card__frame"></span>
@@ -216,15 +219,15 @@
             </div>
           </div>
 
-          <a href="#partners" class="mini-card show__battery" data-show-battery data-tilt data-cursor="Lihat">
+          <a href="#partners" class="mini-card show__battery" data-show-battery data-tilt data-cursor="View">
             <span class="mini-card__box"><span class="shine"></span></span>
-            <span class="mini-card__thumb"><img src="/assets/green/thumb.png" alt="" /></span>
+            <span class="mini-card__thumb"><img src="/assets/green/thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
             <span class="mini-card__text">
               <strong><span data-counter="42">42</span> <small>Hrs</small></strong>
               <span>Up to 42 hours of playback on a single charge.</span>
               <span class="battery"><i data-battery></i></span>
             </span>
-            <span class="round-btn mini-card__btn"><img src="/assets/icons/arrow-up.svg" alt="" /></span>
+            <span class="round-btn mini-card__btn"><img src="/assets/icons/arrow-up.svg" alt="" loading="lazy" decoding="async" /></span>
           </a>
         </div>
       </section>
@@ -232,15 +235,22 @@
       <!-- 5. PARTNERS / FEATURES -->
       <section class="partners" id="partners" data-partners>
         <div class="partners__stage">
-          <img class="dots" src="/assets/dots.svg" alt="" aria-hidden="true" />
+          <img class="dots" src="/assets/dots.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
           <div class="partners__tower" data-tower>
-            <img src="/assets/partners/tower.png" alt="Tall Zenin speaker with a cyan light strip" />
+            <img src="/assets/partners/tower.webp" alt="Tall Zenin speaker with a cyan light strip" width="1024" height="1024" loading="lazy" decoding="async" />
             <span class="partners__strip" data-strip></span>
+          </div>
+          <!-- one product per feature: crossfades in as the feature list advances (audio = the tower above) -->
+          <div class="partners__objs" aria-hidden="true">
+            <img class="partners__obj partners__obj--battery" data-obj src="/assets/partners/battery.webp" alt="" width="680" height="900" loading="lazy" decoding="async" />
+            <img class="partners__obj partners__obj--durable" data-obj src="/assets/partners/durable.webp" alt="" width="639" height="900" loading="lazy" decoding="async" />
+            <img class="partners__obj partners__obj--connect" data-obj src="/assets/partners/connect.webp" alt="" width="900" height="873" loading="lazy" decoding="async" />
           </div>
           <div class="partners__copy">
             <h2 class="h2 grad" data-lines>Words from our<br />partners</h2>
             <div class="features">
               <p class="features__label">our features</p>
+              <span class="features__progress" aria-hidden="true"><i data-features-progress></i></span>
               <ol class="features__list" data-features>
                 <li><button data-step="0" class="is-active">audio performance</button></li>
                 <li><button data-step="1">battery life</button></li>
@@ -249,7 +259,7 @@
               </ol>
             </div>
           </div>
-          <img class="partners__hotspot draw" src="/assets/partners/hotspot.svg" alt="" data-cursor="Lihat" />
+          <img class="partners__hotspot draw" src="/assets/partners/hotspot.svg" alt="" data-cursor="View" loading="lazy" decoding="async" />
           <div class="spec-card spec-card--cyan partners__card" data-feature-card>
             <span class="spec-card__frame"></span>
             <div class="spec-card__body" data-feature-body>
@@ -265,34 +275,35 @@
     </main>
 
     <!-- 6. FOOTER -->
-    <footer class="footer" id="footer" data-footer>
+    <footer>
+    <div class="footer" id="footer" data-footer>
       <div class="footer__inner" data-footer-inner>
-        <img class="dots" src="/assets/dots.svg" alt="" aria-hidden="true" />
+        <img class="dots" src="/assets/dots.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <div class="footer__cols">
           <div class="footer__col" data-col>
             <h3>Shop</h3>
             <ul>
-              <li><a href="#" class="roll"><span data-text="Price List">Price List</span></a></li>
-              <li><a href="#" class="roll"><span data-text="Accesories">Accesories</span></a></li>
-              <li><a href="#" class="roll"><span data-text="Brochure">Brochure</span></a></li>
-              <li><a href="#" class="roll"><span data-text="Promo">Promo</span></a></li>
-              <li><a href="#" class="roll"><span data-text="Spare part">Spare part</span></a></li>
+              <li><a href="mailto:hello@sansbrothers.com?subject=Zenin%20-%20Price%20List" class="roll"><span data-text="Price List">Price List</span></a></li>
+              <li><a href="mailto:hello@sansbrothers.com?subject=Zenin%20-%20Accesories" class="roll"><span data-text="Accesories">Accesories</span></a></li>
+              <li><a href="mailto:hello@sansbrothers.com?subject=Zenin%20-%20Brochure" class="roll"><span data-text="Brochure">Brochure</span></a></li>
+              <li><a href="mailto:hello@sansbrothers.com?subject=Zenin%20-%20Promo" class="roll"><span data-text="Promo">Promo</span></a></li>
+              <li><a href="mailto:hello@sansbrothers.com?subject=Zenin%20-%20Spare%20part" class="roll"><span data-text="Spare part">Spare part</span></a></li>
             </ul>
           </div>
           <div class="footer__col" data-col>
             <h3>Support</h3>
             <ul>
-              <li><a href="#" class="roll"><span data-text="Charging Station">Charging Station</span></a></li>
-              <li><a href="#" class="roll"><span data-text="Support">Support</span></a></li>
-              <li><a href="#" class="roll"><span data-text="Service">Service</span></a></li>
-              <li><a href="#" class="roll"><span data-text="How to Buy">How to Buy</span></a></li>
+              <li><a href="mailto:hello@sansbrothers.com?subject=Zenin%20-%20Charging%20Station" class="roll"><span data-text="Charging Station">Charging Station</span></a></li>
+              <li><a href="mailto:hello@sansbrothers.com?subject=Zenin%20-%20Support" class="roll"><span data-text="Support">Support</span></a></li>
+              <li><a href="mailto:hello@sansbrothers.com?subject=Zenin%20-%20Service" class="roll"><span data-text="Service">Service</span></a></li>
+              <li><a href="mailto:hello@sansbrothers.com?subject=Zenin%20-%20How%20to%20Buy" class="roll"><span data-text="How to Buy">How to Buy</span></a></li>
             </ul>
           </div>
           <div class="footer__col" data-col>
             <h3>Contact Us</h3>
             <ul>
-              <li><a href="#" class="roll"><span data-text="Community">Community</span></a></li>
-              <li><a href="#" class="roll"><span data-text="Call Center">Call Center</span></a></li>
+              <li><a href="mailto:hello@sansbrothers.com?subject=Zenin%20-%20Community" class="roll"><span data-text="Community">Community</span></a></li>
+              <li><a href="mailto:hello@sansbrothers.com?subject=Zenin%20-%20Call%20Center" class="roll"><span data-text="Call Center">Call Center</span></a></li>
             </ul>
           </div>
         </div>
@@ -310,18 +321,42 @@
         <div class="footer__rule"></div>
         <div class="footer__legal">
           <span>© 2026 Zenin</span><i></i>
-          <a href="#" class="roll"><span data-text="Term &amp; Conditions">Term &amp; Conditions</span></a><i></i>
-          <a href="#" class="roll"><span data-text="Privacy Policy">Privacy Policy</span></a>
+          <a href="mailto:hello@sansbrothers.com?subject=Zenin%20-%20Term%20%26%20Conditions" class="roll"><span data-text="Term &amp; Conditions">Term &amp; Conditions</span></a><i></i>
+          <a href="mailto:hello@sansbrothers.com?subject=Zenin%20-%20Privacy%20Policy" class="roll"><span data-text="Privacy Policy">Privacy Policy</span></a>
         </div>
         <div class="socials">
-          <a href="#" aria-label="YouTube"><img src="/assets/footer/youtube.svg" alt="" /></a>
-          <a href="#" aria-label="TikTok"><img src="/assets/footer/tiktok.svg" alt="" /></a>
-          <a href="#" aria-label="Instagram"><img src="/assets/footer/instagram.svg" alt="" /></a>
+          <a href="https://www.instagram.com/hellosansbrothers/" target="_blank" rel="noopener" aria-label="Sans Brothers on Instagram"><img src="/assets/footer/instagram.svg" alt="" loading="lazy" decoding="async" /></a>
         </div>
 
         <div class="footer__glow" data-footer-glow aria-hidden="true"></div>
         <p class="footer__word amp" data-footer-word aria-hidden="true">Amplified</p>
       </div>
+    </div>
+
+    <!-- Sans Brothers portfolio credit -->
+    <div class="credit" data-credit>
+      <div class="credit__about">
+        <p class="credit__brand">©Zenin x Sans Brothers</p>
+        <p class="credit__by">A concept project by <a href="https://www.sansbrothers.com/" target="_blank" rel="noopener" class="credit__sb">Sans Brothers.</a></p>
+        <p class="credit__note">Zenin is a concept project and is not for sale. Product images are AI-generated. All product data is simulated.</p>
+      </div>
+      <div class="credit__contact">
+        <div class="credit__group">
+          <p class="credit__label">Business enquiry</p>
+          <a href="mailto:hello@sansbrothers.com" class="u-link">hello@sansbrothers.com</a>
+        </div>
+        <div class="credit__group">
+          <p class="credit__label">Follow Sans Brothers</p>
+          <ul class="credit__links">
+            <li><a href="https://dribbble.com/sansbrothers" target="_blank" rel="noopener" class="u-link">Dribbble</a></li>
+            <li><a href="https://www.behance.net/sansbrothers" target="_blank" rel="noopener" class="u-link">Behance</a></li>
+            <li><a href="https://www.instagram.com/hellosansbrothers/" target="_blank" rel="noopener" class="u-link">Instagram</a></li>
+            <li><a href="https://www.linkedin.com/company/hello-sans-brothers/" target="_blank" rel="noopener" class="u-link">LinkedIn</a></li>
+            <li><a href="https://contra.com/sansbrothers/work" target="_blank" rel="noopener" class="u-link">Contra</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
     </footer>
   </div>
 
