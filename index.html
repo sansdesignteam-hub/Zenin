@@ -20,8 +20,8 @@
   <link rel="stylesheet" href="/src/site.css" />
 </head>
 <body>
-  <!-- Loader: only the light ring glows in the dark, then the light opens up the hero (see "intro" in style.css) -->
-  <div class="loader" aria-hidden="true"><span class="loader__count"></span><span class="loader__bar"><i></i></span></div>
+  <!-- Loader: light runs around the speaker ring as the progress, then opens up the hero (see "intro" in style.css) -->
+  <div class="loader" aria-hidden="true"><span class="loader__count"></span></div>
 
   <!-- Custom cursor -->
   <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
@@ -55,6 +55,7 @@
         <h1 class="hero__title amp" data-hero-title aria-label="Amplified"><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:0">A</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:1">m</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:2">p</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:3">l</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:4">i</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:5">f</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:6">i</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:7">e</span></span><span class="mask-inline" aria-hidden="true"><span class="char" style="--i:8">d</span></span></h1>
         <div class="hero__speaker-wrap" data-hero-speaker>
           <img class="hero__speaker" onload="heroReady()" onerror="heroReady()" fetchpriority="high" src="/assets/hero/speaker.webp" alt="Zenin speaker with a glowing light ring" width="1312" height="736" />
+          <span class="ring" aria-hidden="true"></span>
         </div>
         <div class="hero__fade" aria-hidden="true"></div>
         <div class="hero__dark" aria-hidden="true"></div>

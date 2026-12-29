@@ -93,33 +93,44 @@ a:hover .round-btn img, .adv-card:hover .adv-card__btn img { transform: rotate(4
 
 /* ---------- loader ---------- */
 @property --n { syntax: '<integer>'; inherits: true; initial-value: 0; }
-.loader { position: fixed; left: 50%; bottom: 5.6rem; z-index: 60; display: grid; justify-items: center; gap: 1.4rem; margin-left: -8rem; width: 16rem; pointer-events: none; animation: load-out .3s .7s ease-out both; }
+@property --p { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+.loader { position: fixed; left: 0; right: 0; top: 55.5rem; z-index: 60; text-align: center; pointer-events: none; animation: load-out .3s 1.1s ease-out both; }
 /* on tall screens the next section shows below the hero: keep it dark too */
 .loader::before { content: ''; position: fixed; z-index: -1; left: 0; right: 0; top: 105rem; bottom: 0; background: #020206; }
-.loader__count { font-size: 1.4rem; line-height: 1; font-weight: 500; letter-spacing: .04em; color: rgba(255,255,255,.75); font-variant-numeric: tabular-nums; animation: load-count .7s cubic-bezier(.45,0,.2,1) both; counter-reset: load var(--n); }
+.loader__count { font-size: 1.4rem; line-height: 1; font-weight: 500; letter-spacing: .04em; color: rgba(255,255,255,.75); animation: load-count 1.15s cubic-bezier(.45,0,.35,1) both; counter-reset: load var(--n); }
 .loader__count::before { content: counter(load) '%'; }
-.loader__bar { width: 100%; height: 1px; background: rgba(255,255,255,.16); }
-.loader__bar i { display: block; height: 100%; background: #fff; transform-origin: left; animation: load-bar .7s cubic-bezier(.45,0,.2,1) both; }
 @keyframes load-count { from { --n: 0; } to { --n: 100; } }
-@keyframes load-bar { from { transform: scaleX(0); } }
 @keyframes load-out { to { opacity: 0; visibility: hidden; } }
 
 /* ---------- intro: CSS only, one step after the other ----------
-   0.0 s  the light ring glows in the dark    0.5 s  the light opens up the scene
-   0.65 s the title rises                     1.1 s  navigation, hotspot, price and reviews */
+   0.0 s  light runs around the ring          1.0 s  the light opens up the scene
+   1.15 s the title rises                     1.6 s  navigation, hotspot, price and reviews */
+/* The ring in speaker.webp: centre 50.08% 32.27%, half axes 127 x 39.5 px of 1312 x 736. This box is a circle
+   around it, squashed to the same perspective and mirrored, so an angle sweeps left, front, right. */
+.ring { position: absolute; left: 50.08%; top: 32.27%; width: 26.2%; aspect-ratio: 1; transform: translate(-50%, -50%) scale(-1, .311); pointer-events: none; opacity: 0; animation: ring-run 1.15s cubic-bezier(.45,0,.35,1) both, ring-out .5s 1.1s ease-out backwards; }
+/* what the light has not reached yet, and the dome in the middle, stay dark */
+.ring::before { content: ''; position: absolute; inset: -50%; --d: rgba(2,2,6,.94);
+  -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent); mask-image: radial-gradient(closest-side, #000 82%, transparent);
+  background: radial-gradient(closest-side, var(--d) 26%, transparent 33%), conic-gradient(from 44deg, var(--d) 0deg, transparent 10deg, transparent max(10deg, var(--p) - 18deg), var(--d) max(14deg, var(--p)), var(--d) 360deg); }
+/* the bright head of the light */
+.ring::after { content: ''; position: absolute; inset: 0; mix-blend-mode: screen; filter: blur(.35rem);
+  background: conic-gradient(from 44deg, transparent max(0deg, var(--p) - 60deg), rgba(150,205,255,.55) max(4deg, var(--p) - 22deg), #fff max(8deg, var(--p) - 9deg), transparent max(12deg, var(--p) + 3deg));
+  -webkit-mask-image: radial-gradient(closest-side, transparent 64%, #000 72%, #000 78%, transparent 96%); mask-image: radial-gradient(closest-side, transparent 64%, #000 72%, #000 78%, transparent 96%); }
+@keyframes ring-run { from { --p: 0deg; } to { --p: 275deg; } }
+@keyframes ring-out { from { opacity: 1; } to { opacity: 0; } }
 .hero__dark { position: absolute; left: 50%; top: 44.5rem; z-index: 4; width: 400rem; height: 300rem; margin: -150rem 0 0 -200rem; pointer-events: none; opacity: 0; visibility: hidden;
-  background: radial-gradient(27rem 12rem at 50% 50%, rgba(2,2,6,0) 0%, rgba(2,2,6,.1) 55%, rgba(2,2,6,.9) 88%, #020206 100%);
-  animation: open-up 1.3s .5s cubic-bezier(.5,0,.2,1) backwards; }
+  background: radial-gradient(27rem 9.4rem at 50% 50%, rgba(2,2,6,0) 64%, rgba(2,2,6,.9) 90%, #020206 100%);
+  animation: open-up 1.3s 1s cubic-bezier(.5,0,.2,1) backwards; }
 @keyframes open-up { from { transform: none; opacity: 1; visibility: visible; } 60% { opacity: .75; } to { transform: scale(4); opacity: 0; visibility: hidden; } }
-.hero__title .char { position: relative; display: inline-block; animation: rise 1.2s calc(.65s + var(--i) * .035s) var(--ease-out) backwards; }
-.hero__glow { animation: fade 1.2s .6s ease-out backwards; }
-.nav__links { animation: fade .7s 1.1s ease-out backwards; }
+.hero__title .char { position: relative; display: inline-block; animation: rise 1.2s calc(1.15s + var(--i) * .035s) var(--ease-out) backwards; }
+.hero__glow { animation: fade 1.2s 1.1s ease-out backwards; }
+.nav__links { animation: fade .7s 1.6s ease-out backwards; }
 .hotspot__pulse { opacity: 0; }
-.hero__hotspot img { animation: wipe .7s 1.1s ease-out backwards; }
-.price-card { animation: lift .9s 1.15s var(--ease-out) backwards; }
-.hero__reviews > * { animation: lift .9s 1.15s var(--ease-out) backwards; }
-.hero__reviews > * + * { animation-delay: 1.25s; }
-.is-waiting :is(.loader, .loader *, .hero__dark, .hero__title .char, .hero__glow, .nav__links, .hero__hotspot img, .price-card, .hero__reviews > *, .hotspot__pulse) { animation-play-state: paused; }
+.hero__hotspot img { animation: wipe .7s 1.6s ease-out backwards; }
+.price-card { animation: lift .9s 1.65s var(--ease-out) backwards; }
+.hero__reviews > * { animation: lift .9s 1.65s var(--ease-out) backwards; }
+.hero__reviews > * + * { animation-delay: 1.75s; }
+.is-waiting :is(.loader, .loader *, .ring, .hero__dark, .hero__title .char, .hero__glow, .nav__links, .hero__hotspot img, .price-card, .hero__reviews > *, .hotspot__pulse) { animation-play-state: paused; }
 @keyframes rise { from { transform: translateY(115%); } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes lift { from { transform: translateY(40px); opacity: 0; } }
@@ -178,7 +189,7 @@ a:hover .round-btn img, .adv-card:hover .adv-card__btn img { transform: rotate(4
 
 .hotspot { position: absolute; display: block; }
 .hotspot img { width: 100%; height: 100%; }
-.hotspot__pulse { position: absolute; left: 0; top: 0; width: 8.4rem; height: 8.4rem; border-radius: 50%; border: 1px solid rgba(255,255,255,.6); animation: pulse 2.2s 1.8s ease-out infinite; pointer-events: none; }
+.hotspot__pulse { position: absolute; left: 0; top: 0; width: 8.4rem; height: 8.4rem; border-radius: 50%; border: 1px solid rgba(255,255,255,.6); animation: pulse 2.2s 2.3s ease-out infinite; pointer-events: none; }
 .hotspot:hover .hotspot__pulse { animation-duration: 1.2s; }
 @keyframes pulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.7); opacity: 0; } }
 .hero__hotspot, .hero__reviews, .price-card { z-index: 2; }
@@ -427,8 +438,8 @@ a:hover .round-btn img, .adv-card:hover .adv-card__btn img { transform: rotate(4
   .hero__waves { width: 76.49rem; height: 42.91rem; margin-left: -38.25rem; top: 15.58rem; } /* same scale/offset as the speaker layer, which it contains */
   .amp { font-size: 9.8rem; letter-spacing: -0.2rem; }
   .hero__title { top: 15rem; }
-  .hero__dark { top: 28.8rem; background: radial-gradient(13rem 6rem at 50% 50%, rgba(2,2,6,0) 0%, rgba(2,2,6,.1) 55%, rgba(2,2,6,.9) 88%, #020206 100%); }
-  .loader { bottom: 4.8rem; }
+  .hero__dark { top: 28.8rem; background: radial-gradient(12.6rem 4.4rem at 50% 50%, rgba(2,2,6,0) 64%, rgba(2,2,6,.9) 90%, #020206 100%); }
+  .loader { top: 35.4rem; }
   .loader::before { top: 84rem; }
   .hero__speaker-wrap { width: 82rem; height: 46rem; margin-left: -41rem; top: 14rem; }
   .hero__hotspot { left: 19.5rem; top: 38rem; width: 15rem; height: 10.7rem; }
@@ -532,7 +543,7 @@ a:hover .round-btn img, .adv-card:hover .adv-card__btn img { transform: rotate(4
 
 @media (prefers-reduced-motion: reduce) {
   .hotspot__pulse, .hero__title .char, .hero__glow, .nav__links, .hero__hotspot img, .price-card, .hero__reviews > * { animation: none; }
-  .loader, .hero__dark { display: none; }
+  .loader, .ring, .hero__dark { display: none; }
   .roll > span, .shine { transition: none; }
 }
 
